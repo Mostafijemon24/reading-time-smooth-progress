@@ -19,5 +19,6 @@ Thumbs.db
 .phpunit.result.cache
 /tests/_output/
 
-# Packaged plugin zip
+# Packaged plugin zip (ignore local build zips, but keep the released one)
 *.zip
+!reading-time-smooth-progress-*.zip
