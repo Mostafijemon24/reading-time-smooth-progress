@@ -1,0 +1,39 @@
+/**
+ * Shared (editor + frontend) styles for the Reading Summary block.
+ */
+.wp-block-rtsp-reading-summary,
+.rtsp-summary {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5em;
+
+	.rtsp-summary__time {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		font-weight: 600;
+	}
+
+	.rtsp-summary__progress {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+	}
+
+	.rtsp-summary__progress .rtsp-progress__track {
+		position: relative;
+		flex: 1 1 auto;
+		overflow: hidden;
+	}
+
+	.rtsp-summary__progress .rtsp-progress__fill {
+		display: block;
+		height: 100%;
+	}
+
+	.rtsp-summary__percentage {
+		flex: 0 0 auto;
+		font-variant-numeric: tabular-nums;
+		font-size: 0.875em;
+	}
+}

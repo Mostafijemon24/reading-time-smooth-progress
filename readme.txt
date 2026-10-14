@@ -1,0 +1,69 @@
+=== Reading Time & Smooth Progress Bar ===
+Contributors: yourorg
+Tags: reading time, progress bar, gutenberg, block, reading progress
+Requires at least: 6.4
+Tested up to: 6.6
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Lightweight native Gutenberg blocks for estimated reading time and a smooth, accessible reading progress bar. No jQuery, no frontend framework.
+
+== Description ==
+
+Reading Time & Smooth Progress Bar adds three native Gutenberg blocks that improve the reading experience without bloating your frontend:
+
+* **Reading Time** — an estimated reading duration calculated server-side from the real post content and a configurable words-per-minute value.
+* **Reading Progress Bar** — a smooth, lightweight scroll-progress indicator (page or article mode), available inline or fixed to the top/bottom of the viewport.
+* **Reading Summary** — an optional combined block that shows reading time and an inline progress bar together.
+
+**Built the modern way**
+
+* Registered from `block.json` with full Inspector Controls (color, height, placement, reading speed, labels, alignment, and more).
+* Reading time is calculated from the correct content scope — never from the block's own label or unrelated page metadata.
+* The frontend progress engine is ~3 KB of dependency-free vanilla JavaScript that loads only on pages that actually use a progress bar.
+* Accessibility first: reduced-motion support, progressbar semantics, and no screen-reader spam during scrolling.
+* No build step is required on your server; compiled assets ship with the plugin.
+
+== Installation ==
+
+1. Upload the plugin zip via Plugins → Add New → Upload Plugin, or extract it into `wp-content/plugins/`.
+2. Activate the plugin.
+3. Edit a post or page, open the inserter, and add a block from the **Reading Experience** category.
+4. Optionally set site-wide defaults under Settings → Reading Time & Progress.
+
+== Frequently Asked Questions ==
+
+= Does this load React or jQuery on the frontend? =
+
+No. The editor uses WordPress's React-based block APIs, but the public frontend uses only a small vanilla JavaScript file, enqueued only where a progress bar is present.
+
+= How is reading time calculated? =
+
+minutes = max(1, ceil(word_count / words_per_minute)). Word count is derived from the post content (or excerpt) after stripping HTML and block markup. A minimum of one minute is shown when there is readable text.
+
+= Can I use just the progress bar, or just the reading time? =
+
+Yes. The blocks are independent. The combined Reading Summary block is optional.
+
+= Does the fixed progress bar overlap the admin bar? =
+
+No. Fixed top bars automatically offset below the WordPress admin bar for logged-in users.
+
+== Screenshots ==
+
+1. Reading Time block with Inspector Controls.
+2. Reading Progress Bar fixed to the top of the viewport.
+3. Combined Reading Summary block.
+4. Global defaults settings page.
+
+== Changelog ==
+
+= 1.0.0 =
+* Initial release: Reading Time, Reading Progress Bar, and Reading Summary blocks; global settings page; vanilla-JS progress engine; accessibility and reduced-motion support; automated tests.
+
+== Upgrade Notice ==
+
+= 1.0.0 =
+Initial release.

@@ -1,0 +1,11 @@
+/**
+ * Shared frontend styles for the inline progress block wrapper.
+ *
+ * The core bar styles live in assets/progress-view.css (enqueued only when a
+ * bar is actually rendered). These rules cover the block wrapper for inline
+ * placement so alignment/spacing supports behave correctly.
+ */
+.wp-block-rtsp-reading-progress {
+	display: block;
+	width: 100%;
+}

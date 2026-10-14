@@ -1,0 +1,304 @@
+/**
+ * Editor UI for the Reading Progress Bar block.
+ */
+import { __ } from '@wordpress/i18n';
+import {
+	useBlockProps,
+	InspectorControls,
+} from '@wordpress/block-editor';
+import {
+	PanelBody,
+	RangeControl,
+	SelectControl,
+	ToggleControl,
+} from '@wordpress/components';
+import { ColorPalette } from '@wordpress/block-editor';
+
+export default function Edit( { attributes, setAttributes } ) {
+	const {
+		progressMode,
+		placement,
+		height,
+		progressColor,
+		trackColor,
+		borderRadius,
+		gradient,
+		gradientColor2,
+		animate,
+		showPercentage,
+		showReadingTime,
+	} = attributes;
+
+	const blockProps = useBlockProps( {
+		className: `rtsp-progress-preview rtsp-progress-preview--${ placement }`,
+	} );
+
+	// A representative fill level for the editor preview only.
+	const previewValue = 45;
+
+	const fillBackground =
+		gradient && gradientColor2
+			? `linear-gradient(90deg, ${ progressColor }, ${ gradientColor2 })`
+			: progressColor;
+
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody
+					title={ __( 'Behavior', 'reading-time-smooth-progress' ) }
+				>
+					<SelectControl
+						label={ __(
+							'Progress mode',
+							'reading-time-smooth-progress'
+						) }
+						value={ progressMode }
+						options={ [
+							{
+								label: __(
+									'Whole page scroll',
+									'reading-time-smooth-progress'
+								),
+								value: 'page',
+							},
+							{
+								label: __(
+									'Article content only',
+									'reading-time-smooth-progress'
+								),
+								value: 'article',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { progressMode: value } )
+						}
+						help={ __(
+							'Article mode tracks the nearest content container.',
+							'reading-time-smooth-progress'
+						) }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
+						label={ __(
+							'Placement',
+							'reading-time-smooth-progress'
+						) }
+						value={ placement }
+						options={ [
+							{
+								label: __(
+									'Inline (in content)',
+									'reading-time-smooth-progress'
+								),
+								value: 'inline',
+							},
+							{
+								label: __(
+									'Fixed top of viewport',
+									'reading-time-smooth-progress'
+								),
+								value: 'top',
+							},
+							{
+								label: __(
+									'Fixed bottom of viewport',
+									'reading-time-smooth-progress'
+								),
+								value: 'bottom',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { placement: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __(
+							'Animate fill',
+							'reading-time-smooth-progress'
+						) }
+						checked={ !! animate }
+						onChange={ ( value ) =>
+							setAttributes( { animate: value } )
+						}
+						help={ __(
+							'Disabled automatically when the visitor prefers reduced motion.',
+							'reading-time-smooth-progress'
+						) }
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+
+				<PanelBody
+					title={ __(
+						'Dimensions',
+						'reading-time-smooth-progress'
+					) }
+				>
+					<RangeControl
+						label={ __(
+							'Bar height (px)',
+							'reading-time-smooth-progress'
+						) }
+						value={ height }
+						onChange={ ( value ) =>
+							setAttributes( { height: value } )
+						}
+						min={ 1 }
+						max={ 40 }
+					/>
+					<RangeControl
+						label={ __(
+							'Corner radius (px)',
+							'reading-time-smooth-progress'
+						) }
+						value={ borderRadius }
+						onChange={ ( value ) =>
+							setAttributes( { borderRadius: value } )
+						}
+						min={ 0 }
+						max={ 40 }
+					/>
+				</PanelBody>
+
+				<PanelBody
+					title={ __( 'Colors', 'reading-time-smooth-progress' ) }
+				>
+					<p className="rtsp-control-label">
+						{ __(
+							'Progress color',
+							'reading-time-smooth-progress'
+						) }
+					</p>
+					<ColorPalette
+						value={ progressColor }
+						onChange={ ( value ) =>
+							setAttributes( {
+								progressColor: value || '#3858e9',
+							} )
+						}
+					/>
+					<p className="rtsp-control-label">
+						{ __(
+							'Track color',
+							'reading-time-smooth-progress'
+						) }
+					</p>
+					<ColorPalette
+						value={ trackColor }
+						onChange={ ( value ) =>
+							setAttributes( { trackColor: value || '#e8e8ec' } )
+						}
+					/>
+					<ToggleControl
+						label={ __(
+							'Use gradient fill',
+							'reading-time-smooth-progress'
+						) }
+						checked={ !! gradient }
+						onChange={ ( value ) =>
+							setAttributes( { gradient: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
+					{ gradient && (
+						<>
+							<p className="rtsp-control-label">
+								{ __(
+									'Gradient end color',
+									'reading-time-smooth-progress'
+								) }
+							</p>
+							<ColorPalette
+								value={ gradientColor2 }
+								onChange={ ( value ) =>
+									setAttributes( {
+										gradientColor2: value || '#00b894',
+									} )
+								}
+							/>
+						</>
+					) }
+				</PanelBody>
+
+				<PanelBody
+					title={ __( 'Labels', 'reading-time-smooth-progress' ) }
+					initialOpen={ false }
+				>
+					<ToggleControl
+						label={ __(
+							'Show percentage',
+							'reading-time-smooth-progress'
+						) }
+						checked={ !! showPercentage }
+						onChange={ ( value ) =>
+							setAttributes( { showPercentage: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
+					<ToggleControl
+						label={ __(
+							'Show reading time',
+							'reading-time-smooth-progress'
+						) }
+						checked={ !! showReadingTime }
+						onChange={ ( value ) =>
+							setAttributes( { showReadingTime: value } )
+						}
+						__nextHasNoMarginBottom
+					/>
+				</PanelBody>
+			</InspectorControls>
+
+			<div { ...blockProps }>
+				<div
+					className="rtsp-progress__track"
+					style={ {
+						height: `${ height }px`,
+						background: trackColor,
+						borderRadius: `${ borderRadius }px`,
+					} }
+				>
+					<div
+						className="rtsp-progress__fill"
+						style={ {
+							width: `${ previewValue }%`,
+							background: fillBackground,
+							borderRadius: `${ borderRadius }px`,
+						} }
+					/>
+				</div>
+				<div className="rtsp-progress-preview__meta">
+					{ placement !== 'inline' && (
+						<span className="rtsp-progress-preview__badge">
+							{ placement === 'top'
+								? __(
+										'Fixed · top of screen',
+										'reading-time-smooth-progress'
+								  )
+								: __(
+										'Fixed · bottom of screen',
+										'reading-time-smooth-progress'
+								  ) }
+						</span>
+					) }
+					{ ( showPercentage || showReadingTime ) && (
+						<span className="rtsp-progress-preview__labels">
+							{ showReadingTime && (
+								<span>
+									{ __(
+										'5 min',
+										'reading-time-smooth-progress'
+									) }
+								</span>
+							) }
+							{ showPercentage && (
+								<span>{ previewValue }%</span>
+							) }
+						</span>
+					) }
+				</div>
+			</div>
+		</>
+	);
+}
