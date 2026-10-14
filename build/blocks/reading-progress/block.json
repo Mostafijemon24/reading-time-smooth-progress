@@ -1,0 +1,86 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rtsp/reading-progress",
+  "version": "1.0.0",
+  "title": "Reading Progress Bar",
+  "category": "reading-experience",
+  "icon": "chart-bar",
+  "description": "A smooth, lightweight bar that shows reading progress as visitors scroll.",
+  "keywords": [
+    "progress",
+    "scroll",
+    "reading",
+    "bar",
+    "indicator"
+  ],
+  "textdomain": "reading-time-smooth-progress",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true
+    }
+  },
+  "attributes": {
+    "progressMode": {
+      "type": "string",
+      "default": "page"
+    },
+    "placement": {
+      "type": "string",
+      "default": "top"
+    },
+    "height": {
+      "type": "number",
+      "default": 4
+    },
+    "progressColor": {
+      "type": "string",
+      "default": "#3858e9"
+    },
+    "trackColor": {
+      "type": "string",
+      "default": "#e8e8ec"
+    },
+    "borderRadius": {
+      "type": "number",
+      "default": 0
+    },
+    "gradient": {
+      "type": "boolean",
+      "default": false
+    },
+    "gradientColor2": {
+      "type": "string",
+      "default": "#00b894"
+    },
+    "animate": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPercentage": {
+      "type": "boolean",
+      "default": false
+    },
+    "showReadingTime": {
+      "type": "boolean",
+      "default": false
+    },
+    "wordsPerMinute": {
+      "type": "number",
+      "default": 200
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

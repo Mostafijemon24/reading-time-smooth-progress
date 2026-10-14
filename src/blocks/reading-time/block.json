@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rtsp/reading-time",
+	"version": "1.0.0",
+	"title": "Reading Time",
+	"category": "reading-experience",
+	"icon": "clock",
+	"description": "Show an estimated reading time calculated from the post content.",
+	"keywords": [ "reading", "time", "minutes", "estimate", "read" ],
+	"textdomain": "reading-time-smooth-progress",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "left", "center", "right" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontWeight": true
+		},
+		"color": {
+			"text": true,
+			"background": true,
+			"__experimentalDefaultControls": {
+				"text": true
+			}
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"color": true,
+			"width": true,
+			"style": true
+		}
+	},
+	"attributes": {
+		"wordsPerMinute": {
+			"type": "number",
+			"default": 200
+		},
+		"contentScope": {
+			"type": "string",
+			"default": "post"
+		},
+		"displayFormat": {
+			"type": "string",
+			"default": "short"
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		},
+		"suffix": {
+			"type": "string",
+			"default": ""
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"customText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

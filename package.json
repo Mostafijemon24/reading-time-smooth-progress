@@ -1,0 +1,34 @@
+{
+	"name": "reading-time-smooth-progress",
+	"version": "1.0.0",
+	"description": "Lightweight Gutenberg blocks for estimated reading time and a smooth reading progress bar.",
+	"author": "Reading Time & Smooth Progress Bar Contributors",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"gutenberg",
+		"block",
+		"reading-time",
+		"progress-bar"
+	],
+	"homepage": "https://github.com/your-org/reading-time-smooth-progress",
+	"private": true,
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"format": "wp-scripts format",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"lint:php": "composer run lint",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"makepot": "wp i18n make-pot . languages/reading-time-smooth-progress.pot --exclude=build,node_modules,vendor"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^27.9.0"
+	},
+	"dependencies": {}
+}

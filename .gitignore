@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules/
+/vendor/
+
+# Build artifacts are committed for release, but local logs are not
+npm-install.log
+npm-debug.log*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Test / coverage
+/coverage/
+.phpunit.result.cache
+/tests/_output/
+
+# Packaged plugin zip
+*.zip

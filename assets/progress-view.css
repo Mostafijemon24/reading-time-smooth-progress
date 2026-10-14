@@ -1,0 +1,100 @@
+/**
+ * Frontend styles for the reading progress bar.
+ *
+ * Positioning, colors and height are driven by CSS custom properties set
+ * inline by the server render (--rtsp-height, --rtsp-radius, --rtsp-track,
+ * --rtsp-fill). Keep selectors scoped to avoid theme conflicts.
+ */
+.rtsp-progress {
+	display: block;
+	width: 100%;
+	line-height: 0;
+}
+
+.rtsp-progress .rtsp-progress__track {
+	display: block;
+	position: relative;
+	width: 100%;
+	height: var( --rtsp-height, 4px );
+	background: var( --rtsp-track, #e8e8ec );
+	border-radius: var( --rtsp-radius, 0 );
+	overflow: hidden;
+}
+
+.rtsp-progress .rtsp-progress__fill {
+	display: block;
+	position: absolute;
+	inset: 0;
+	transform-origin: left center;
+	transform: scaleX( 0 );
+	background: var( --rtsp-fill, #3858e9 );
+	border-radius: inherit;
+	will-change: transform;
+}
+
+/* Smooth animation only when motion is allowed. */
+.rtsp-progress--animated .rtsp-progress__fill {
+	transition: transform 120ms linear;
+}
+
+.rtsp-progress--static .rtsp-progress__fill,
+.rtsp-progress--reduced-motion .rtsp-progress__fill {
+	transition: none;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.rtsp-progress .rtsp-progress__fill {
+		transition: none !important;
+	}
+}
+
+/* Fixed placements. */
+.rtsp-progress--top,
+.rtsp-progress--bottom {
+	position: fixed;
+	left: 0;
+	right: 0;
+	z-index: 9990;
+	width: 100%;
+}
+
+.rtsp-progress--top {
+	top: 0;
+}
+
+/* Keep clear of the WordPress admin bar for logged-in users. */
+.admin-bar .rtsp-progress--top {
+	top: 32px;
+}
+
+@media screen and ( max-width: 782px ) {
+	.admin-bar .rtsp-progress--top {
+		top: 46px;
+	}
+}
+
+.rtsp-progress--bottom {
+	bottom: 0;
+}
+
+/* Optional labels. */
+.rtsp-progress__labels {
+	display: flex;
+	gap: 0.75em;
+	align-items: center;
+	justify-content: flex-end;
+	line-height: 1.4;
+	font-size: 0.8125rem;
+	padding: 0.25em 0.5em 0;
+}
+
+.rtsp-progress--top .rtsp-progress__labels,
+.rtsp-progress--bottom .rtsp-progress__labels {
+	position: absolute;
+	right: 0.5em;
+	top: 100%;
+	padding: 0.15em 0.4em;
+	background: rgba( 0, 0, 0, 0.65 );
+	color: #fff;
+	border-radius: 0 0 4px 4px;
+}

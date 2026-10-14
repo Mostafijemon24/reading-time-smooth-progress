@@ -1,0 +1,98 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rtsp/reading-summary",
+	"version": "1.0.0",
+	"title": "Reading Summary",
+	"category": "reading-experience",
+	"icon": "book-alt",
+	"description": "A combined block showing estimated reading time and an inline reading progress bar.",
+	"keywords": [ "reading", "summary", "time", "progress" ],
+	"textdomain": "reading-time-smooth-progress",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"attributes": {
+		"showReadingTime": {
+			"type": "boolean",
+			"default": true
+		},
+		"showProgress": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPercentage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"wordsPerMinute": {
+			"type": "number",
+			"default": 200
+		},
+		"contentScope": {
+			"type": "string",
+			"default": "post"
+		},
+		"displayFormat": {
+			"type": "string",
+			"default": "short"
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		},
+		"suffix": {
+			"type": "string",
+			"default": ""
+		},
+		"customText": {
+			"type": "string",
+			"default": ""
+		},
+		"progressMode": {
+			"type": "string",
+			"default": "article"
+		},
+		"height": {
+			"type": "number",
+			"default": 6
+		},
+		"progressColor": {
+			"type": "string",
+			"default": "#3858e9"
+		},
+		"trackColor": {
+			"type": "string",
+			"default": "#e8e8ec"
+		},
+		"borderRadius": {
+			"type": "number",
+			"default": 3
+		},
+		"animate": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}
