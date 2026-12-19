@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Reading Time &amp; Smooth Progress Bar — Native Gutenberg blocks for estimated reading time and a smooth reading progress bar." width="100%">
+  <img src=".github/assets/banner.jpg" alt="Reading Time &amp; Smooth Progress Bar — Native Gutenberg blocks for estimated reading time and a smooth reading progress bar." width="100%">
 </p>
 
 <h1 align="center">Reading Time &amp; Smooth Progress Bar</h1>
