@@ -11,7 +11,7 @@
 		"reading-time",
 		"progress-bar"
 	],
-	"homepage": "https://github.com/your-org/reading-time-smooth-progress",
+	"homepage": "https://github.com/Mostafijemon24/reading-time-smooth-progress",
 	"private": true,
 	"engines": {
 		"node": ">=18"

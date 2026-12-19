@@ -16,4 +16,4 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - PHPUnit test suite, standalone calculator verification script, PHPCS (WordPress Coding Standards) config, and GitHub Actions CI.
 - Documentation set under `docs/`.
 
-[1.0.0]: https://github.com/your-org/reading-time-smooth-progress/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Mostafijemon24/reading-time-smooth-progress/releases/tag/v1.0.0

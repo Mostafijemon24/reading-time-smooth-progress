@@ -1,5 +1,5 @@
 === Reading Time & Smooth Progress Bar ===
-Contributors: yourorg
+Contributors: mostafijemon
 Tags: reading time, progress bar, gutenberg, block, reading progress
 Requires at least: 6.4
 Tested up to: 6.6
