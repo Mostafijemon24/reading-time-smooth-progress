@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Reading Time & Smooth Progress Bar
- * Plugin URI:        https://github.com/your-org/reading-time-smooth-progress
+ * Plugin URI:        https://github.com/Mostafijemon24/reading-time-smooth-progress
  * Description:       Lightweight, native Gutenberg blocks for estimated reading time and a smooth, accessible reading progress bar. No frontend framework, no jQuery.
  * Version:           1.0.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
- * Author:            Reading Time & Smooth Progress Bar Contributors
- * Author URI:        https://github.com/your-org
+ * Author:            Mostafij Emon
+ * Author URI:        https://mostafijemon.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       reading-time-smooth-progress
