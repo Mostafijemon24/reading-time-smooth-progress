@@ -28,7 +28,7 @@
 		"makepot": "wp i18n make-pot . languages/reading-time-smooth-progress-bar.pot --exclude=src,node_modules,vendor,tests"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^27.9.0"
-	},
-	"dependencies": {}
+		"@wordpress/scripts": "^27.9.0",
+		"typescript": "~5.3.3"
+	}
 }

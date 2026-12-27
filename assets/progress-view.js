@@ -5,14 +5,13 @@
  * updates with requestAnimationFrame, listens passively, observes layout
  * changes with ResizeObserver, de-duplicates fixed bars, and respects the
  * user's reduced-motion preference.
- *
- * @package ReadingTimeSmoothProgress
  */
 ( function () {
 	'use strict';
 
 	var SELECTOR = '[data-rtsp-progress]';
-	var ARTICLE_SELECTOR = '.entry-content, article, main, .wp-block-post-content';
+	var ARTICLE_SELECTOR =
+		'.entry-content, article, main, .wp-block-post-content';
 
 	var prefersReducedMotion =
 		window.matchMedia &&
@@ -45,11 +44,13 @@
 	 * @return {number} Percentage.
 	 */
 	function computeProgress( tracker ) {
-		var viewport = window.innerHeight || document.documentElement.clientHeight;
+		var viewport =
+			window.innerHeight || document.documentElement.clientHeight;
 
 		if ( tracker.mode === 'article' && tracker.container ) {
 			var rect = tracker.container.getBoundingClientRect();
-			var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+			var scrollY =
+				window.pageYOffset || document.documentElement.scrollTop;
 			var containerTop = rect.top + scrollY;
 			var containerHeight = tracker.container.offsetHeight;
 			var denom = containerHeight - viewport;
@@ -60,7 +61,11 @@
 					? 100
 					: 0;
 			}
-			return clamp( ( ( scrollY - containerTop ) / denom ) * 100, 0, 100 );
+			return clamp(
+				( ( scrollY - containerTop ) / denom ) * 100,
+				0,
+				100
+			);
 		}
 
 		// Page mode.
@@ -103,13 +108,15 @@
 	 * @return {Object} Tracker.
 	 */
 	function createTracker( el ) {
-		var mode = el.getAttribute( 'data-mode' ) === 'article' ? 'article' : 'page';
+		var mode =
+			el.getAttribute( 'data-mode' ) === 'article' ? 'article' : 'page';
 		var tracker = {
 			el: el,
 			mode: mode,
 			fill: el.querySelector( '.rtsp-progress__fill' ),
 			percentage: el.querySelector( '[data-rtsp-percentage]' ),
-			container: mode === 'article' ? resolveArticleContainer( el ) : null,
+			container:
+				mode === 'article' ? resolveArticleContainer( el ) : null,
 			lastRounded: -1,
 		};
 		return tracker;
