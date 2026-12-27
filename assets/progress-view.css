@@ -56,6 +56,9 @@
 	right: 0;
 	z-index: 9990;
 	width: 100%;
+	/* Block themes cap and space every child of the content area. */
+	max-width: none !important;
+	margin: 0 !important;
 }
 
 .rtsp-progress--top {
@@ -70,6 +73,13 @@
 @media screen and ( max-width: 782px ) {
 	.admin-bar .rtsp-progress--top {
 		top: 46px;
+	}
+}
+
+/* Below 600px the admin bar scrolls away with the page, so stick to the top. */
+@media screen and ( max-width: 600px ) {
+	.admin-bar .rtsp-progress--top {
+		top: 0;
 	}
 }
 

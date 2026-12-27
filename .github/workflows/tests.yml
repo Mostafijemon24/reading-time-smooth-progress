@@ -20,7 +20,7 @@ jobs:
       - run: npm run lint:js
       - run: npm run build
       - name: Verify build output exists
-        run: test -f build/reading-time/block.json && test -f build/reading-progress/block.json
+        run: test -f build/blocks/reading-time/block.json && test -f build/blocks/reading-progress/block.json
       - uses: actions/upload-artifact@v4
         with:
           name: build

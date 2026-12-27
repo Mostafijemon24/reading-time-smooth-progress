@@ -77,20 +77,5 @@ class Plugin {
 		$this->settings->init();
 		$this->assets->init();
 		$this->blocks->init();
-
-		add_action( 'init', array( $this, 'load_textdomain' ) );
-	}
-
-	/**
-	 * Load the plugin text domain for translations.
-	 *
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain(
-			'reading-time-smooth-progress',
-			false,
-			dirname( plugin_basename( RTSP_PLUGIN_FILE ) ) . '/languages'
-		);
 	}
 }

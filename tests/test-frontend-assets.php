@@ -15,6 +15,7 @@ class Test_Frontend_Assets extends WP_UnitTestCase {
 	 */
 	public function set_up() {
 		parent::set_up();
+		wp_dequeue_script( 'rtsp-progress-view' );
 		\RTSP\Plugin::instance()->assets->register_frontend();
 	}
 
@@ -54,5 +55,26 @@ class Test_Frontend_Assets extends WP_UnitTestCase {
 		$this->assertFalse( wp_script_is( 'rtsp-progress-view', 'enqueued' ) );
 
 		wp_reset_postdata();
+	}
+
+	/**
+	 * The "always" setting loads the engine on singular views only.
+	 */
+	public function test_always_setting_enqueues_view_on_singular() {
+		$post_id = self::factory()->post->create();
+		$assets  = \RTSP\Plugin::instance()->assets;
+
+		$this->go_to( get_permalink( $post_id ) );
+		$assets->maybe_enqueue_always();
+		$this->assertFalse( wp_script_is( 'rtsp-progress-view', 'enqueued' ) );
+
+		update_option( 'rtsp_settings', array( 'asset_loading' => 'always' ) );
+		$this->go_to( home_url( '/' ) );
+		$assets->maybe_enqueue_always();
+		$this->assertFalse( wp_script_is( 'rtsp-progress-view', 'enqueued' ) );
+
+		$this->go_to( get_permalink( $post_id ) );
+		$assets->maybe_enqueue_always();
+		$this->assertTrue( wp_script_is( 'rtsp-progress-view', 'enqueued' ) );
 	}
 }

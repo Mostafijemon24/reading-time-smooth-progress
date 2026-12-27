@@ -1,7 +1,11 @@
 # Block Specification
 
 Three dynamic blocks, all in the **Reading Experience** category, text domain
-`reading-time-smooth-progress`.
+`reading-time-smooth-progress-bar`.
+
+Attributes marked *site default* have no default in `block.json`: when unset, the
+value comes from **Settings → Reading Time & Progress** (initial value in
+brackets).
 
 ## 1. Reading Time — `rtsp/reading-time`
 
@@ -11,7 +15,7 @@ Server-rendered estimated reading time.
 
 | Attribute | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `wordsPerMinute` | number | 200 | Reading speed (clamped 50–1500). |
+| `wordsPerMinute` | number | *site default* (200) | Reading speed (clamped 50–1500). |
 | `contentScope` | string | `post` | `post` (full content) or `excerpt`. |
 | `displayFormat` | string | `short` | `short` (`5 min read`), `sentence`, `compact`. |
 | `prefix` | string | `""` | Optional text before the value. |
@@ -45,18 +49,18 @@ Supports: `anchor`, `align` (left/center/right), `spacing`, `typography`,
 
 | Attribute | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `progressMode` | string | `page` | `page` or `article`. |
-| `placement` | string | `top` | `inline`, `top`, `bottom`. |
-| `height` | number | 4 | Bar height px (1–40). |
-| `progressColor` | string | `#3858e9` | Fill color. |
-| `trackColor` | string | `#e8e8ec` | Track color. |
+| `progressMode` | string | *site default* (`page`) | `page` or `article`. |
+| `placement` | string | *site default* (`top`) | `inline`, `top`, `bottom`. |
+| `height` | number | *site default* (4) | Bar height px (1–40). |
+| `progressColor` | string | *site default* (`#3858e9`) | Fill color. |
+| `trackColor` | string | *site default* (`#e8e8ec`) | Track color. |
 | `borderRadius` | number | 0 | Corner radius px (0–40). |
 | `gradient` | bool | false | Enable two-color gradient fill. |
 | `gradientColor2` | string | `#00b894` | Gradient end color. |
 | `animate` | bool | true | Smooth transition (off under reduced motion). |
 | `showPercentage` | bool | false | Show a percentage label. |
 | `showReadingTime` | bool | false | Show a reading-time label. |
-| `wordsPerMinute` | number | 200 | Used only for the optional time label. |
+| `wordsPerMinute` | number | *site default* (200) | Used only for the optional time label. |
 
 Supports: `anchor`, `align` (wide/full), `spacing.margin`.
 

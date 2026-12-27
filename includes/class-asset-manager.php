@@ -1,11 +1,11 @@
 <?php
 /**
- * Asset management: script translations and conditional frontend data.
+ * Asset management: editor data, script translations and the frontend engine.
  *
- * Block view scripts and styles are enqueued automatically by WordPress from
- * each block.json (so they load only where the block is used). This class
- * handles the extra wiring that block.json cannot: JS translations for the
- * editor and a small, shared config object for the frontend progress engine.
+ * Editor scripts and block styles are registered by WordPress from each
+ * block.json. This class handles the extra wiring that block.json cannot: JS
+ * translations, passing the site-wide defaults to the editor, and loading the
+ * frontend progress engine only where it is needed.
  *
  * @package ReadingTimeSmoothProgress
  */
@@ -59,6 +59,8 @@ class Asset_Manager {
 	 */
 	public function init() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_frontend' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'maybe_enqueue_always' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'add_editor_defaults' ) );
 	}
 
 	/**
@@ -80,14 +82,6 @@ class Asset_Manager {
 			true
 		);
 
-		wp_localize_script(
-			$handle,
-			'RTSPConfig',
-			array(
-				'adminBarOffset' => is_admin_bar_showing() ? 32 : 0,
-			)
-		);
-
 		// Register the frontend stylesheet for the progress bar too.
 		wp_register_style(
 			$handle,
@@ -95,6 +89,31 @@ class Asset_Manager {
 			array(),
 			RTSP_VERSION
 		);
+	}
+
+	/**
+	 * Load the engine on every singular view when the site owner asked for it.
+	 *
+	 * @return void
+	 */
+	public function maybe_enqueue_always() {
+		if ( 'always' === $this->settings->get( 'asset_loading' ) && is_singular() ) {
+			$this->enqueue_view();
+		}
+	}
+
+	/**
+	 * Expose the site-wide defaults to the block editor, so previews match the
+	 * published output for every attribute the author has not set explicitly.
+	 *
+	 * @return void
+	 */
+	public function add_editor_defaults() {
+		$data = 'window.rtspDefaults = ' . wp_json_encode( $this->settings->all() ) . ';';
+
+		foreach ( $this->editor_script_handles as $handle ) {
+			wp_add_inline_script( $handle, $data, 'before' );
+		}
 	}
 
 	/**
@@ -119,8 +138,7 @@ class Asset_Manager {
 	public function register_editor_script_handle( $handle ) {
 		if ( $handle && ! in_array( $handle, $this->editor_script_handles, true ) ) {
 			$this->editor_script_handles[] = $handle;
-			wp_set_script_translations( $handle, 'reading-time-smooth-progress', RTSP_PLUGIN_DIR . 'languages' );
+			wp_set_script_translations( $handle, 'reading-time-smooth-progress-bar', RTSP_PLUGIN_DIR . 'languages' );
 		}
 	}
-
 }

@@ -7,7 +7,7 @@ rendering, calculation) and a **JavaScript editor/frontend layer** (Gutenberg
 block UIs + a standalone vanilla-JS progress engine).
 
 ```
-reading-time-smooth-progress.php   Bootstrap, constants, autoloader, activation
+reading-time-smooth-progress-bar.php   Bootstrap, constants, autoloader, activation
 includes/
   class-plugin.php                 Singleton orchestrator; wires components
   class-settings.php               Global defaults + Settings API page
@@ -17,7 +17,7 @@ includes/
   class-asset-manager.php          Registers/enqueues the frontend engine + JS i18n
 src/
   blocks/<block>/                  block.json + index/edit + scss (compiled)
-  shared/                          reading-time.js, format.js, clock-icon.js
+  shared/                          reading-time.js, format.js, defaults.js, clock-icon.js
 assets/
   progress-view.js                 Dependency-free frontend progress engine
   progress-view.css                Frontend bar styles
@@ -71,7 +71,9 @@ Divergence risk is limited to edge cases in HTML entity decoding; documented in
 - Frontend engine: registered on `wp_enqueue_scripts` but **enqueued on demand**
   inside the progress/summary render callbacks, so it never loads on pages
   without a progress bar.
-- `RTSPConfig` (admin-bar offset) is attached via `wp_localize_script`.
+- With the "Always load" setting, it is also enqueued on every singular view.
+- Site-wide defaults reach the editor as `window.rtspDefaults`
+  (`Asset_Manager::add_editor_defaults()`).
 
 ## Security boundaries
 

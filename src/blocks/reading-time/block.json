@@ -2,13 +2,13 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "rtsp/reading-time",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Reading Time",
 	"category": "reading-experience",
 	"icon": "clock",
 	"description": "Show an estimated reading time calculated from the post content.",
 	"keywords": [ "reading", "time", "minutes", "estimate", "read" ],
-	"textdomain": "reading-time-smooth-progress",
+	"textdomain": "reading-time-smooth-progress-bar",
 	"supports": {
 		"html": false,
 		"anchor": true,
@@ -38,8 +38,7 @@
 	},
 	"attributes": {
 		"wordsPerMinute": {
-			"type": "number",
-			"default": 200
+			"type": "number"
 		},
 		"contentScope": {
 			"type": "string",

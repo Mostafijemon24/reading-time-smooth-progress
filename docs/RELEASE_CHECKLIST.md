@@ -15,7 +15,7 @@
   - [ ] Reduced-motion disables fill animation.
   - [ ] Reading-time-only page loads no plugin JS.
 - [ ] `languages/*.pot` regenerated (`npm run makepot`, requires wp-cli).
-- [ ] Version bumped in `reading-time-smooth-progress.php`, `package.json`,
+- [ ] Version bumped in `reading-time-smooth-progress-bar.php`, `package.json`,
       `readme.txt` (Stable tag), and `CHANGELOG.md`.
 - [ ] Screenshots added for `readme.txt`.
 

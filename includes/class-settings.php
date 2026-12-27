@@ -131,20 +131,20 @@ class Settings {
 
 		add_settings_section(
 			'rtsp_defaults',
-			__( 'Default block settings', 'reading-time-smooth-progress' ),
+			__( 'Default block settings', 'reading-time-smooth-progress-bar' ),
 			array( $this, 'render_section_intro' ),
 			self::PAGE_SLUG
 		);
 
 		$fields = array(
-			'words_per_minute'   => __( 'Default words per minute', 'reading-time-smooth-progress' ),
-			'reading_time_label' => __( 'Default reading-time label', 'reading-time-smooth-progress' ),
-			'progress_color'     => __( 'Default progress color', 'reading-time-smooth-progress' ),
-			'track_color'        => __( 'Default track color', 'reading-time-smooth-progress' ),
-			'bar_height'         => __( 'Default bar height (px)', 'reading-time-smooth-progress' ),
-			'progress_mode'      => __( 'Default progress mode', 'reading-time-smooth-progress' ),
-			'placement'          => __( 'Default placement', 'reading-time-smooth-progress' ),
-			'asset_loading'      => __( 'Frontend asset loading', 'reading-time-smooth-progress' ),
+			'words_per_minute'   => __( 'Default words per minute', 'reading-time-smooth-progress-bar' ),
+			'reading_time_label' => __( 'Default reading-time label', 'reading-time-smooth-progress-bar' ),
+			'progress_color'     => __( 'Default progress color', 'reading-time-smooth-progress-bar' ),
+			'track_color'        => __( 'Default track color', 'reading-time-smooth-progress-bar' ),
+			'bar_height'         => __( 'Default bar height (px)', 'reading-time-smooth-progress-bar' ),
+			'progress_mode'      => __( 'Default progress mode', 'reading-time-smooth-progress-bar' ),
+			'placement'          => __( 'Default placement', 'reading-time-smooth-progress-bar' ),
+			'asset_loading'      => __( 'Frontend asset loading', 'reading-time-smooth-progress-bar' ),
 		);
 
 		foreach ( $fields as $key => $label ) {
@@ -221,8 +221,8 @@ class Settings {
 	 */
 	public function register_page() {
 		add_options_page(
-			__( 'Reading Time & Progress Bar', 'reading-time-smooth-progress' ),
-			__( 'Reading Time & Progress', 'reading-time-smooth-progress' ),
+			__( 'Reading Time & Progress Bar', 'reading-time-smooth-progress-bar' ),
+			__( 'Reading Time & Progress', 'reading-time-smooth-progress-bar' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_page' )
@@ -235,7 +235,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_section_intro() {
-		echo '<p>' . esc_html__( 'These are site-wide defaults. Individual blocks can override them in the editor.', 'reading-time-smooth-progress' ) . '</p>';
+		echo '<p>' . esc_html__( 'These site-wide defaults apply to every block that does not set its own value in the editor. Bar height, progress mode and placement apply to the Reading Progress Bar block; the Reading Summary block has its own.', 'reading-time-smooth-progress-bar' ) . '</p>';
 	}
 
 	/**
@@ -268,27 +268,29 @@ class Settings {
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
-					esc_html__( 'pixels', 'reading-time-smooth-progress' )
+					esc_html__( 'pixels', 'reading-time-smooth-progress-bar' )
 				);
 				break;
 
 			case 'progress_color':
 			case 'track_color':
 				printf(
-					'<input type="text" id="%1$s" name="%2$s" value="%3$s" class="regular-text" placeholder="#3858e9" pattern="#?[A-Fa-f0-9]{3,8}" />',
+					'<input type="text" id="%1$s" name="%2$s" value="%3$s" class="regular-text" placeholder="%4$s" pattern="#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})" />',
 					esc_attr( $id ),
 					esc_attr( $name ),
-					esc_attr( (string) $value )
+					esc_attr( (string) $value ),
+					esc_attr( (string) self::defaults()[ $key ] )
 				);
 				break;
 
 			case 'reading_time_label':
 				printf(
-					'<input type="text" id="%1$s" name="%2$s" value="%3$s" class="regular-text" placeholder="%4$s" />',
+					'<input type="text" id="%1$s" name="%2$s" value="%3$s" class="regular-text" placeholder="%4$s" /><p class="description">%5$s</p>',
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
-					esc_attr__( 'e.g. min read', 'reading-time-smooth-progress' )
+					esc_attr__( 'e.g. min read', 'reading-time-smooth-progress-bar' ),
+					esc_html__( 'Text shown after the number of minutes in the short format. Leave empty to use the translated default.', 'reading-time-smooth-progress-bar' )
 				);
 				break;
 
@@ -298,8 +300,8 @@ class Settings {
 					$name,
 					(string) $value,
 					array(
-						'page'    => __( 'Whole page scroll', 'reading-time-smooth-progress' ),
-						'article' => __( 'Article content only', 'reading-time-smooth-progress' ),
+						'page'    => __( 'Whole page scroll', 'reading-time-smooth-progress-bar' ),
+						'article' => __( 'Article content only', 'reading-time-smooth-progress-bar' ),
 					)
 				);
 				break;
@@ -310,9 +312,9 @@ class Settings {
 					$name,
 					(string) $value,
 					array(
-						'inline' => __( 'Inline (in content)', 'reading-time-smooth-progress' ),
-						'top'    => __( 'Fixed top of viewport', 'reading-time-smooth-progress' ),
-						'bottom' => __( 'Fixed bottom of viewport', 'reading-time-smooth-progress' ),
+						'inline' => __( 'Inline (in content)', 'reading-time-smooth-progress-bar' ),
+						'top'    => __( 'Fixed top of viewport', 'reading-time-smooth-progress-bar' ),
+						'bottom' => __( 'Fixed bottom of viewport', 'reading-time-smooth-progress-bar' ),
 					)
 				);
 				break;
@@ -323,8 +325,8 @@ class Settings {
 					$name,
 					(string) $value,
 					array(
-						'auto'   => __( 'Only on pages that use a block (recommended)', 'reading-time-smooth-progress' ),
-						'always' => __( 'Always load on singular posts/pages', 'reading-time-smooth-progress' ),
+						'auto'   => __( 'Only on pages that use a block (recommended)', 'reading-time-smooth-progress-bar' ),
+						'always' => __( 'Always load on singular posts/pages', 'reading-time-smooth-progress-bar' ),
 					)
 				);
 				break;
@@ -334,9 +336,9 @@ class Settings {
 	/**
 	 * Helper to render a select element.
 	 *
-	 * @param string              $id      Element id.
-	 * @param string              $name    Element name.
-	 * @param string              $value   Current value.
+	 * @param string               $id      Element id.
+	 * @param string               $name    Element name.
+	 * @param string               $value   Current value.
 	 * @param array<string,string> $options Options map value => label.
 	 * @return void
 	 */
@@ -364,7 +366,7 @@ class Settings {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__( 'Reading Time & Smooth Progress Bar', 'reading-time-smooth-progress' ); ?></h1>
+			<h1><?php echo esc_html__( 'Reading Time & Smooth Progress Bar', 'reading-time-smooth-progress-bar' ); ?></h1>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::PAGE_SLUG );

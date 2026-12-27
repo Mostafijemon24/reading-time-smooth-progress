@@ -2,13 +2,13 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "rtsp/reading-summary",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Reading Summary",
 	"category": "reading-experience",
 	"icon": "book-alt",
 	"description": "A combined block showing estimated reading time and an inline reading progress bar.",
 	"keywords": [ "reading", "summary", "time", "progress" ],
-	"textdomain": "reading-time-smooth-progress",
+	"textdomain": "reading-time-smooth-progress-bar",
 	"supports": {
 		"html": false,
 		"anchor": true,
@@ -43,8 +43,7 @@
 			"default": true
 		},
 		"wordsPerMinute": {
-			"type": "number",
-			"default": 200
+			"type": "number"
 		},
 		"contentScope": {
 			"type": "string",
@@ -75,12 +74,10 @@
 			"default": 6
 		},
 		"progressColor": {
-			"type": "string",
-			"default": "#3858e9"
+			"type": "string"
 		},
 		"trackColor": {
-			"type": "string",
-			"default": "#e8e8ec"
+			"type": "string"
 		},
 		"borderRadius": {
 			"type": "number",

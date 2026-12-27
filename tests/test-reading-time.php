@@ -85,4 +85,11 @@ class Test_Reading_Time extends WP_UnitTestCase {
 		// &amp; decodes to a lone "&" which is punctuation and not counted.
 		$this->assertSame( 3, $this->calc->count_words( 'one &amp; two three' ) );
 	}
+
+	/**
+	 * Adjacent elements without whitespace are separate words.
+	 */
+	public function test_adjacent_elements_are_separate_words() {
+		$this->assertSame( 2, $this->calc->count_words( '<ul><li>one</li><li>two</li></ul>' ) );
+	}
 }

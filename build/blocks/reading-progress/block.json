@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "rtsp/reading-progress",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Reading Progress Bar",
   "category": "reading-experience",
   "icon": "chart-bar",
@@ -14,7 +14,7 @@
     "bar",
     "indicator"
   ],
-  "textdomain": "reading-time-smooth-progress",
+  "textdomain": "reading-time-smooth-progress-bar",
   "supports": {
     "html": false,
     "anchor": true,
@@ -28,24 +28,19 @@
   },
   "attributes": {
     "progressMode": {
-      "type": "string",
-      "default": "page"
+      "type": "string"
     },
     "placement": {
-      "type": "string",
-      "default": "top"
+      "type": "string"
     },
     "height": {
-      "type": "number",
-      "default": 4
+      "type": "number"
     },
     "progressColor": {
-      "type": "string",
-      "default": "#3858e9"
+      "type": "string"
     },
     "trackColor": {
-      "type": "string",
-      "default": "#e8e8ec"
+      "type": "string"
     },
     "borderRadius": {
       "type": "number",
@@ -72,8 +67,7 @@
       "default": false
     },
     "wordsPerMinute": {
-      "type": "number",
-      "default": 200
+      "type": "number"
     }
   },
   "usesContext": [

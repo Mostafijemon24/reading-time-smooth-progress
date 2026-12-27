@@ -3,10 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { useSelect } from '@wordpress/data';
-import {
-	useBlockProps,
-	InspectorControls,
-} from '@wordpress/block-editor';
+import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import {
 	PanelBody,
 	RangeControl,
@@ -17,12 +14,13 @@ import {
 } from '@wordpress/components';
 
 import { calculateMinutes, MIN_WPM, MAX_WPM } from '../../shared/reading-time';
+import defaults from '../../shared/defaults';
 import { ClockIcon } from '../../shared/clock-icon';
 import { formatReadingTime } from '../../shared/format';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
-		wordsPerMinute,
+		wordsPerMinute = defaults.wordsPerMinute,
 		contentScope,
 		displayFormat,
 		prefix,
@@ -57,44 +55,45 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Reading time',
-						'reading-time-smooth-progress'
+						'reading-time-smooth-progress-bar'
 					) }
 				>
 					<RangeControl
 						label={ __(
 							'Words per minute',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ wordsPerMinute }
 						onChange={ ( value ) =>
 							setAttributes( { wordsPerMinute: value } )
 						}
+						allowReset
 						min={ MIN_WPM }
 						max={ MAX_WPM }
 						step={ 10 }
 						help={ __(
 							'Average adult reading speed is about 200–250 wpm.',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 					/>
 					<SelectControl
 						label={ __(
 							'Content scope',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ contentScope }
 						options={ [
 							{
 								label: __(
 									'Full post content',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'post',
 							},
 							{
 								label: __(
 									'Excerpt',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'excerpt',
 							},
@@ -104,35 +103,35 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Which content the estimate is based on.',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
 						label={ __(
 							'Display format',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ displayFormat }
 						options={ [
 							{
 								label: __(
 									'5 min read',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'short',
 							},
 							{
 								label: __(
 									'Estimated reading time: 5 minutes',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'sentence',
 							},
 							{
 								label: __(
 									'Compact (5 min)',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'compact',
 							},
@@ -145,7 +144,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Show clock icon',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showIcon }
 						onChange={ ( value ) =>
@@ -155,16 +154,13 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __(
-						'Labels',
-						'reading-time-smooth-progress'
-					) }
+					title={ __( 'Labels', 'reading-time-smooth-progress-bar' ) }
 					initialOpen={ false }
 				>
 					<TextControl
 						label={ __(
 							'Prefix',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ prefix }
 						onChange={ ( value ) =>
@@ -175,7 +171,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						label={ __(
 							'Suffix',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ suffix }
 						onChange={ ( value ) =>
@@ -186,16 +182,19 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						label={ __(
 							'Custom text (overrides format)',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ customText }
 						onChange={ ( value ) =>
 							setAttributes( { customText: value } )
 						}
-						help={ __(
-							'Use %d where the minute count should appear.',
-							'reading-time-smooth-progress'
-						) }
+						help={
+							/* translators: %d: literal placeholder the author types; keep it as is. */
+							__(
+								'Use %d where the minute count should appear.',
+								'reading-time-smooth-progress-bar'
+							)
+						}
 						__nextHasNoMarginBottom
 					/>
 				</PanelBody>
@@ -213,7 +212,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Notice status="info" isDismissible={ false }>
 						{ __(
 							'Reading time will appear once this post has readable content.',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 					</Notice>
 				) }

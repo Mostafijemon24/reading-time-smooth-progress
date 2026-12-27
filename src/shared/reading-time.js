@@ -49,11 +49,15 @@ export function countWords( content ) {
 		return 0;
 	}
 
-	const cjkPattern = /[\u4E00-\u9FFF\u3400-\u4DBF\u3040-\u30FF\uAC00-\uD7AF]/g;
+	const cjkPattern =
+		/[\u4E00-\u9FFF\u3400-\u4DBF\u3040-\u30FF\uAC00-\uD7AF]/g;
 	const cjkMatches = text.match( cjkPattern );
 	const cjkCount = cjkMatches ? cjkMatches.length : 0;
 
-	const nonCjk = text.replace( cjkPattern, ' ' ).replace( /\s+/g, ' ' ).trim();
+	const nonCjk = text
+		.replace( cjkPattern, ' ' )
+		.replace( /\s+/g, ' ' )
+		.trim();
 	let wordCount = 0;
 	if ( nonCjk !== '' ) {
 		const hasAlphaNum = /[\p{L}\p{N}]/u;

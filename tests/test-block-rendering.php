@@ -91,4 +91,45 @@ class Test_Block_Rendering extends WP_UnitTestCase {
 		$this->assertStringContainsString( '2 min read', $html );
 		$this->assertStringContainsString( 'data-rtsp-progress', $html );
 	}
+
+	/**
+	 * Blocks without explicit values follow the site-wide defaults.
+	 */
+	public function test_site_defaults_apply() {
+		update_option(
+			'rtsp_settings',
+			array(
+				'words_per_minute'   => 100,
+				'reading_time_label' => 'minutes to read',
+				'progress_color'     => '#ff0000',
+				'track_color'        => '#00ff00',
+				'bar_height'         => 12,
+				'progress_mode'      => 'article',
+				'placement'          => 'bottom',
+			)
+		);
+
+		$this->assertStringContainsString( '4 minutes to read', do_blocks( '<!-- wp:rtsp/reading-time /-->' ) );
+
+		$html = do_blocks( '<!-- wp:rtsp/reading-progress /-->' );
+		$this->assertStringContainsString( '--rtsp-height:12px', $html );
+		$this->assertStringContainsString( '--rtsp-fill:#ff0000', $html );
+		$this->assertStringContainsString( '--rtsp-track:#00ff00', $html );
+		$this->assertStringContainsString( 'data-mode="article"', $html );
+		$this->assertStringContainsString( 'data-placement="bottom"', $html );
+
+		// Block-level values still win.
+		$html = do_blocks( '<!-- wp:rtsp/reading-progress {"height":7,"placement":"top"} /-->' );
+		$this->assertStringContainsString( '--rtsp-height:7px', $html );
+		$this->assertStringContainsString( 'data-placement="top"', $html );
+	}
+
+	/**
+	 * Summary block prints the reading time once.
+	 */
+	public function test_summary_shows_time_once() {
+		$html = do_blocks( '<!-- wp:rtsp/reading-summary /-->' );
+
+		$this->assertSame( 1, substr_count( $html, '2 min' ) );
+	}
 }

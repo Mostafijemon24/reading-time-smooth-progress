@@ -12,17 +12,19 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-delete_option( 'rtsp_settings' );
-
-// Clean up for multisite installations.
 if ( is_multisite() ) {
-	global $wpdb;
+	$rtsp_site_ids = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	);
 
-	$blog_ids = $wpdb->get_col( "SELECT blog_id FROM {$wpdb->blogs}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-
-	foreach ( (array) $blog_ids as $blog_id ) {
-		switch_to_blog( (int) $blog_id );
+	foreach ( $rtsp_site_ids as $rtsp_site_id ) {
+		switch_to_blog( $rtsp_site_id );
 		delete_option( 'rtsp_settings' );
 		restore_current_blog();
 	}
+} else {
+	delete_option( 'rtsp_settings' );
 }

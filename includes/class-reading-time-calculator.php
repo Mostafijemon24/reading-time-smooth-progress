@@ -49,6 +49,9 @@ class Reading_Time_Calculator {
 		// Remove script/style blocks entirely (including their contents).
 		$content = preg_replace( '#<(script|style)\b[^>]*>.*?</\1>#is', ' ', $content );
 
+		// Separate adjacent elements so "<li>one</li><li>two</li>" is two words.
+		$content = str_replace( '<', ' <', (string) $content );
+
 		// Strip remaining HTML tags, then decode entities to real characters.
 		$text = wp_strip_all_tags( (string) $content );
 		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );

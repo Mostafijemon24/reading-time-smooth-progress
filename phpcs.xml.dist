@@ -26,7 +26,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="reading-time-smooth-progress"/>
+				<element value="reading-time-smooth-progress-bar"/>
 			</property>
 		</properties>
 	</rule>

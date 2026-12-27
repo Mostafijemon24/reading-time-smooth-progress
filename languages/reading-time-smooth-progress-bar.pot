@@ -1,0 +1,446 @@
+# Copyright (C) 2026 Mostafij Emon
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-27T08:39:16+00:00\n"
+"Project-Id-Version: Reading Time & Smooth Progress Bar 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/reading-time-smooth-progress-bar\n"
+"X-Domain: reading-time-smooth-progress-bar\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: reading-time-smooth-progress-bar.php:3
+#: includes/class-settings.php:369
+msgid "Reading Time & Smooth Progress Bar"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: reading-time-smooth-progress-bar.php:4
+msgid "https://github.com/Mostafijemon24/reading-time-smooth-progress"
+msgstr ""
+
+#. Description of the plugin
+#: reading-time-smooth-progress-bar.php:5
+msgid "Lightweight, native Gutenberg blocks for estimated reading time and a smooth, accessible reading progress bar. No frontend framework, no jQuery."
+msgstr ""
+
+#. Author of the plugin
+#: reading-time-smooth-progress-bar.php:9
+msgid "Mostafij Emon"
+msgstr ""
+
+#. Author URI of the plugin
+#: reading-time-smooth-progress-bar.php:10
+msgid "https://mostafijemon.com/"
+msgstr ""
+
+#: includes/class-block-registration.php:73
+msgid "Reading Experience"
+msgstr ""
+
+#. translators: %d: estimated reading time in minutes.
+#: includes/class-rendered-blocks.php:134
+#: build/blocks/reading-summary/index.js:2
+#: build/blocks/reading-time/index.js:2
+#, js-format,php-format
+msgid "Estimated reading time: %d minute"
+msgid_plural "Estimated reading time: %d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: estimated reading time in minutes.
+#: includes/class-rendered-blocks.php:139
+#: includes/class-rendered-blocks.php:280
+#: build/blocks/reading-summary/index.js:3
+#: build/blocks/reading-time/index.js:3
+#, js-format,php-format
+msgid "%d min"
+msgid_plural "%d min"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: estimated reading time in minutes.
+#: includes/class-rendered-blocks.php:150
+#: build/blocks/reading-summary/index.js:4
+#: build/blocks/reading-time/index.js:4
+#, js-format,php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-rendered-blocks.php:271
+msgid "Reading progress"
+msgstr ""
+
+#: includes/class-settings.php:134
+msgid "Default block settings"
+msgstr ""
+
+#: includes/class-settings.php:140
+msgid "Default words per minute"
+msgstr ""
+
+#: includes/class-settings.php:141
+msgid "Default reading-time label"
+msgstr ""
+
+#: includes/class-settings.php:142
+msgid "Default progress color"
+msgstr ""
+
+#: includes/class-settings.php:143
+msgid "Default track color"
+msgstr ""
+
+#: includes/class-settings.php:144
+msgid "Default bar height (px)"
+msgstr ""
+
+#: includes/class-settings.php:145
+msgid "Default progress mode"
+msgstr ""
+
+#: includes/class-settings.php:146
+msgid "Default placement"
+msgstr ""
+
+#: includes/class-settings.php:147
+msgid "Frontend asset loading"
+msgstr ""
+
+#: includes/class-settings.php:224
+msgid "Reading Time & Progress Bar"
+msgstr ""
+
+#: includes/class-settings.php:225
+msgid "Reading Time & Progress"
+msgstr ""
+
+#: includes/class-settings.php:238
+msgid "These site-wide defaults apply to every block that does not set its own value in the editor. Bar height, progress mode and placement apply to the Reading Progress Bar block; the Reading Summary block has its own."
+msgstr ""
+
+#: includes/class-settings.php:271
+msgid "pixels"
+msgstr ""
+
+#: includes/class-settings.php:292
+msgid "e.g. min read"
+msgstr ""
+
+#: includes/class-settings.php:293
+msgid "Text shown after the number of minutes in the short format. Leave empty to use the translated default."
+msgstr ""
+
+#: includes/class-settings.php:303
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Whole page scroll"
+msgstr ""
+
+#: includes/class-settings.php:304
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Article content only"
+msgstr ""
+
+#: includes/class-settings.php:315
+#: build/blocks/reading-progress/index.js:1
+msgid "Inline (in content)"
+msgstr ""
+
+#: includes/class-settings.php:316
+#: build/blocks/reading-progress/index.js:1
+msgid "Fixed top of viewport"
+msgstr ""
+
+#: includes/class-settings.php:317
+#: build/blocks/reading-progress/index.js:1
+msgid "Fixed bottom of viewport"
+msgstr ""
+
+#: includes/class-settings.php:328
+msgid "Only on pages that use a block (recommended)"
+msgstr ""
+
+#: includes/class-settings.php:329
+msgid "Always load on singular posts/pages"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Behavior"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Progress mode"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Site default"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Article mode tracks the nearest content container."
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Placement"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Animate fill"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Disabled automatically when the visitor prefers reduced motion."
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Dimensions"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Bar height (px)"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Corner radius (px)"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Colors"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Progress color"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Track color"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Use gradient fill"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Gradient end color"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-time/index.js:4
+msgid "Labels"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Show percentage"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+#: build/blocks/reading-summary/index.js:4
+msgid "Show reading time"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Fixed · top of screen"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "Fixed · bottom of screen"
+msgstr ""
+
+#: build/blocks/reading-progress/index.js:1
+msgid "5 min"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+msgid "Elements"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+msgid "Show progress bar"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+#: build/blocks/reading-time/index.js:4
+msgid "Reading time"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+#: build/blocks/reading-time/index.js:4
+msgid "Words per minute"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+#: build/blocks/reading-time/index.js:4
+msgid "Display format"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+#: build/blocks/reading-time/index.js:4
+msgid "Estimated reading time: 5 minutes"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+msgid "Compact"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+#: build/blocks/reading-time/index.js:4
+msgid "Show clock icon"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+msgid "Progress bar"
+msgstr ""
+
+#: build/blocks/reading-summary/index.js:4
+msgid "Reading time pending content"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Average adult reading speed is about 200–250 wpm."
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Content scope"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Full post content"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Excerpt"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Which content the estimate is based on."
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "5 min read"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Compact (5 min)"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Prefix"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Suffix"
+msgstr ""
+
+#: build/blocks/reading-time/index.js:4
+msgid "Custom text (overrides format)"
+msgstr ""
+
+#. translators: %d: literal placeholder the author types; keep it as is.
+#: build/blocks/reading-time/index.js:5
+#, js-format
+msgid "Use %d where the minute count should appear."
+msgstr ""
+
+#: build/blocks/reading-time/index.js:5
+msgid "Reading time will appear once this post has readable content."
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+msgctxt "block title"
+msgid "Reading Progress Bar"
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+msgctxt "block description"
+msgid "A smooth, lightweight bar that shows reading progress as visitors scroll."
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+#: build/blocks/reading-summary/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+msgctxt "block keyword"
+msgid "scroll"
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+#: build/blocks/reading-summary/block.json
+#: build/blocks/reading-time/block.json
+msgctxt "block keyword"
+msgid "reading"
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+msgctxt "block keyword"
+msgid "bar"
+msgstr ""
+
+#: build/blocks/reading-progress/block.json
+msgctxt "block keyword"
+msgid "indicator"
+msgstr ""
+
+#: build/blocks/reading-summary/block.json
+msgctxt "block title"
+msgid "Reading Summary"
+msgstr ""
+
+#: build/blocks/reading-summary/block.json
+msgctxt "block description"
+msgid "A combined block showing estimated reading time and an inline reading progress bar."
+msgstr ""
+
+#: build/blocks/reading-summary/block.json
+msgctxt "block keyword"
+msgid "summary"
+msgstr ""
+
+#: build/blocks/reading-summary/block.json
+#: build/blocks/reading-time/block.json
+msgctxt "block keyword"
+msgid "time"
+msgstr ""
+
+#: build/blocks/reading-time/block.json
+msgctxt "block title"
+msgid "Reading Time"
+msgstr ""
+
+#: build/blocks/reading-time/block.json
+msgctxt "block description"
+msgid "Show an estimated reading time calculated from the post content."
+msgstr ""
+
+#: build/blocks/reading-time/block.json
+msgctxt "block keyword"
+msgid "minutes"
+msgstr ""
+
+#: build/blocks/reading-time/block.json
+msgctxt "block keyword"
+msgid "estimate"
+msgstr ""
+
+#: build/blocks/reading-time/block.json
+msgctxt "block keyword"
+msgid "read"
+msgstr ""

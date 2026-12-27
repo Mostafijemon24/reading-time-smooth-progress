@@ -4,7 +4,9 @@
  * Mirrors Rendered_Blocks::format_reading_time() in PHP so the preview matches
  * the published output.
  */
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { _n, sprintf } from '@wordpress/i18n';
+
+import defaults from './defaults';
 
 /**
  * Format reading minutes into a localized label.
@@ -14,8 +16,12 @@ import { __, _n, sprintf } from '@wordpress/i18n';
  * @return {string} Localized label.
  */
 export function formatReadingTime( minutes, attributes = {} ) {
-	const { customText, displayFormat = 'short', prefix = '', suffix = '' } =
-		attributes;
+	const {
+		customText,
+		displayFormat = 'short',
+		prefix = '',
+		suffix = '',
+	} = attributes;
 
 	if ( customText && customText.trim() !== '' ) {
 		return customText.replace( '%d', String( minutes ) );
@@ -30,7 +36,7 @@ export function formatReadingTime( minutes, attributes = {} ) {
 					'Estimated reading time: %d minute',
 					'Estimated reading time: %d minutes',
 					minutes,
-					'reading-time-smooth-progress'
+					'reading-time-smooth-progress-bar'
 				),
 				minutes
 			);
@@ -42,20 +48,24 @@ export function formatReadingTime( minutes, attributes = {} ) {
 					'%d min',
 					'%d min',
 					minutes,
-					'reading-time-smooth-progress'
+					'reading-time-smooth-progress-bar'
 				),
 				minutes
 			);
 			break;
 		case 'short':
 		default:
+			if ( defaults.readingTimeLabel.trim() !== '' ) {
+				text = `${ minutes } ${ defaults.readingTimeLabel.trim() }`;
+				break;
+			}
 			text = sprintf(
 				/* translators: %d: estimated reading time in minutes. */
 				_n(
 					'%d min read',
 					'%d min read',
 					minutes,
-					'reading-time-smooth-progress'
+					'reading-time-smooth-progress-bar'
 				),
 				minutes
 			);

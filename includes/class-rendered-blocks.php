@@ -131,18 +131,24 @@ class Rendered_Blocks {
 		switch ( $format ) {
 			case 'sentence':
 				/* translators: %d: estimated reading time in minutes. */
-				$text = sprintf( _n( 'Estimated reading time: %d minute', 'Estimated reading time: %d minutes', $minutes, 'reading-time-smooth-progress' ), $minutes );
+				$text = sprintf( _n( 'Estimated reading time: %d minute', 'Estimated reading time: %d minutes', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
 				break;
 
 			case 'compact':
 				/* translators: %d: estimated reading time in minutes. */
-				$text = sprintf( _n( '%d min', '%d min', $minutes, 'reading-time-smooth-progress' ), $minutes );
+				$text = sprintf( _n( '%d min', '%d min', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
 				break;
 
 			case 'short':
 			default:
-				/* translators: %d: estimated reading time in minutes. */
-				$text = sprintf( _n( '%d min read', '%d min read', $minutes, 'reading-time-smooth-progress' ), $minutes );
+				$label = trim( (string) $this->settings->get( 'reading_time_label' ) );
+
+				if ( '' !== $label ) {
+					$text = number_format_i18n( $minutes ) . ' ' . $label;
+				} else {
+					/* translators: %d: estimated reading time in minutes. */
+					$text = sprintf( _n( '%d min read', '%d min read', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
+				}
 				break;
 		}
 
@@ -262,16 +268,16 @@ class Rendered_Blocks {
 			esc_attr( $style_string ),
 			esc_attr( $mode ),
 			esc_attr( $placement ),
-			esc_attr__( 'Reading progress', 'reading-time-smooth-progress' )
+			esc_attr__( 'Reading progress', 'reading-time-smooth-progress-bar' )
 		);
 
-		$inner  = '<span class="rtsp-progress__track"><span class="rtsp-progress__fill"></span></span>';
+		$inner = '<span class="rtsp-progress__track"><span class="rtsp-progress__fill"></span></span>';
 
 		if ( $show_percentage || $show_reading_time ) {
 			$inner .= '<span class="rtsp-progress__labels" aria-hidden="true">';
 			if ( $show_reading_time && $minutes > 0 ) {
 				/* translators: %d: estimated reading time in minutes. */
-				$rt = sprintf( _n( '%d min', '%d min', $minutes, 'reading-time-smooth-progress' ), $minutes );
+				$rt     = sprintf( _n( '%d min', '%d min', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
 				$inner .= '<span class="rtsp-progress__reading-time">' . esc_html( $rt ) . '</span>';
 			}
 			if ( $show_percentage ) {
@@ -351,11 +357,13 @@ class Rendered_Blocks {
 
 		if ( $show_progress ) {
 			$this->assets->enqueue_view();
-			// Summary progress is always inline within the summary container.
-			$progress_attrs              = $attributes;
-			$progress_attrs['placement'] = 'inline';
-			list( $p_attrs, $p_inner )   = $this->progress_markup( $progress_attrs, $show_time ? $minutes : 0 );
-			$parts                      .= '<div' . $p_attrs . '>' . $p_inner . '</div>';
+			// Summary progress is always inline within the summary container, and
+			// the reading time is already printed above, so do not repeat it.
+			$progress_attrs                    = $attributes;
+			$progress_attrs['placement']       = 'inline';
+			$progress_attrs['showReadingTime'] = false;
+			list( $p_attrs, $p_inner )         = $this->progress_markup( $progress_attrs );
+			$parts                            .= '<div' . $p_attrs . '>' . $p_inner . '</div>';
 		}
 
 		if ( '' === $parts ) {

@@ -2,9 +2,9 @@
 Contributors: mostafijemon
 Tags: reading time, progress bar, gutenberg, block, reading progress
 Requires at least: 6.4
-Tested up to: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,12 @@ Reading Time & Smooth Progress Bar adds three native Gutenberg blocks that impro
 * The frontend progress engine is ~3 KB of dependency-free vanilla JavaScript that loads only on pages that actually use a progress bar.
 * Accessibility first: reduced-motion support, progressbar semantics, and no screen-reader spam during scrolling.
 * No build step is required on your server; compiled assets ship with the plugin.
+
+== Source code ==
+
+The compiled editor scripts in `build/` are generated from the human-readable source in `src/`, which is included in this plugin. The full development repository, including tests, is at [github.com/Mostafijemon24/reading-time-smooth-progress](https://github.com/Mostafijemon24/reading-time-smooth-progress).
+
+To rebuild: run `npm install` and then `npm run build` (uses `@wordpress/scripts`).
 
 == Installation ==
 
@@ -60,10 +66,22 @@ No. Fixed top bars automatically offset below the WordPress admin bar for logged
 
 == Changelog ==
 
+= 1.0.1 =
+* Fixed: the site-wide defaults (reading speed, colors, height, mode, placement) now apply to blocks that do not set their own value.
+* Fixed: the default reading-time label and the "always load" asset option now work.
+* Fixed: the Reading Summary block no longer shows the reading time twice.
+* Fixed: words in adjacent HTML elements are no longer counted as one word.
+* Fixed: the fixed top bar no longer floats below the top edge on small screens for logged-in users.
+* Fixed: in block themes, fixed bars now span the full viewport edge and the Reading Time block lines up with the content.
+* Changed: text domain matches the WordPress.org plugin slug; tested with WordPress 7.2.
+
 = 1.0.0 =
 * Initial release: Reading Time, Reading Progress Bar, and Reading Summary blocks; global settings page; vanilla-JS progress engine; accessibility and reduced-motion support; automated tests.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Site-wide default settings now take effect, and several display fixes.
 
 = 1.0.0 =
 Initial release.

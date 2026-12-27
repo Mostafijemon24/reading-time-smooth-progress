@@ -70,7 +70,7 @@ class Block_Registration {
 			array(
 				array(
 					'slug'  => 'reading-experience',
-					'title' => __( 'Reading Experience', 'reading-time-smooth-progress' ),
+					'title' => __( 'Reading Experience', 'reading-time-smooth-progress-bar' ),
 					'icon'  => null,
 				),
 			),

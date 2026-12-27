@@ -16,6 +16,7 @@ import {
 } from '@wordpress/components';
 
 import { calculateMinutes, MIN_WPM, MAX_WPM } from '../../shared/reading-time';
+import defaults from '../../shared/defaults';
 import { ClockIcon } from '../../shared/clock-icon';
 import { formatReadingTime } from '../../shared/format';
 
@@ -25,13 +26,13 @@ export default function Edit( { attributes, setAttributes } ) {
 		showProgress,
 		showPercentage,
 		showIcon,
-		wordsPerMinute,
+		wordsPerMinute = defaults.wordsPerMinute,
 		contentScope,
 		displayFormat,
 		progressMode,
 		height,
-		progressColor,
-		trackColor,
+		progressColor = defaults.progressColor,
+		trackColor = defaults.trackColor,
 		borderRadius,
 	} = attributes;
 
@@ -56,13 +57,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Elements',
-						'reading-time-smooth-progress'
+						'reading-time-smooth-progress-bar'
 					) }
 				>
 					<ToggleControl
 						label={ __(
 							'Show reading time',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showReadingTime }
 						onChange={ ( value ) =>
@@ -73,7 +74,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Show progress bar',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showProgress }
 						onChange={ ( value ) =>
@@ -84,7 +85,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Show percentage',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showPercentage }
 						onChange={ ( value ) =>
@@ -97,19 +98,20 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Reading time',
-						'reading-time-smooth-progress'
+						'reading-time-smooth-progress-bar'
 					) }
 					initialOpen={ false }
 				>
 					<RangeControl
 						label={ __(
 							'Words per minute',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ wordsPerMinute }
 						onChange={ ( value ) =>
 							setAttributes( { wordsPerMinute: value } )
 						}
+						allowReset
 						min={ MIN_WPM }
 						max={ MAX_WPM }
 						step={ 10 }
@@ -117,7 +119,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<SelectControl
 						label={ __(
 							'Display format',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ displayFormat }
 						options={ [
@@ -125,11 +127,17 @@ export default function Edit( { attributes, setAttributes } ) {
 							{
 								label: __(
 									'Estimated reading time: 5 minutes',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'sentence',
 							},
-							{ label: __( 'Compact', 'reading-time-smooth-progress' ), value: 'compact' },
+							{
+								label: __(
+									'Compact',
+									'reading-time-smooth-progress-bar'
+								),
+								value: 'compact',
+							},
 						] }
 						onChange={ ( value ) =>
 							setAttributes( { displayFormat: value } )
@@ -139,7 +147,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Show clock icon',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showIcon }
 						onChange={ ( value ) =>
@@ -152,28 +160,28 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Progress bar',
-						'reading-time-smooth-progress'
+						'reading-time-smooth-progress-bar'
 					) }
 					initialOpen={ false }
 				>
 					<SelectControl
 						label={ __(
 							'Progress mode',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ progressMode }
 						options={ [
 							{
 								label: __(
 									'Whole page scroll',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'page',
 							},
 							{
 								label: __(
 									'Article content only',
-									'reading-time-smooth-progress'
+									'reading-time-smooth-progress-bar'
 								),
 								value: 'article',
 							},
@@ -186,7 +194,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						label={ __(
 							'Bar height (px)',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ height }
 						onChange={ ( value ) =>
@@ -198,7 +206,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						label={ __(
 							'Corner radius (px)',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 						value={ borderRadius }
 						onChange={ ( value ) =>
@@ -210,27 +218,27 @@ export default function Edit( { attributes, setAttributes } ) {
 					<p className="rtsp-control-label">
 						{ __(
 							'Progress color',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 					</p>
 					<ColorPalette
 						value={ progressColor }
 						onChange={ ( value ) =>
 							setAttributes( {
-								progressColor: value || '#3858e9',
+								progressColor: value,
 							} )
 						}
 					/>
 					<p className="rtsp-control-label">
 						{ __(
 							'Track color',
-							'reading-time-smooth-progress'
+							'reading-time-smooth-progress-bar'
 						) }
 					</p>
 					<ColorPalette
 						value={ trackColor }
 						onChange={ ( value ) =>
-							setAttributes( { trackColor: value || '#e8e8ec' } )
+							setAttributes( { trackColor: value } )
 						}
 					/>
 				</PanelBody>
@@ -245,7 +253,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								? label
 								: __(
 										'Reading time pending content',
-										'reading-time-smooth-progress'
+										'reading-time-smooth-progress-bar'
 								  ) }
 						</span>
 					</div>
