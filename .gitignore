@@ -2,6 +2,9 @@
 /node_modules/
 /vendor/
 
+# Dev-only lock file; CI resolves dependencies per PHP version
+/composer.lock
+
 # Build artifacts are committed for release, but local logs are not
 npm-install.log
 npm-debug.log*
