@@ -1,10 +1,10 @@
-=== Reading Time & Smooth Progress Bar ===
+=== Nexcode Reading Time & Smooth Progress Bar – Estimated Read Time & Scroll Indicator Blocks ===
 Contributors: mostafijemon
 Tags: reading time, progress bar, gutenberg, block, reading progress
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Lightweight native Gutenberg blocks for estimated reading time and a smooth, acc
 
 == Description ==
 
-Reading Time & Smooth Progress Bar adds three native Gutenberg blocks that improve the reading experience without bloating your frontend:
+Nexcode Reading Time & Smooth Progress Bar adds three native Gutenberg blocks that improve the reading experience without bloating your frontend:
 
 * **Reading Time** — an estimated reading duration calculated server-side from the real post content and a configurable words-per-minute value.
 * **Reading Progress Bar** — a smooth, lightweight scroll-progress indicator (page or article mode), available inline or fixed to the top/bottom of the viewport.
@@ -66,6 +66,9 @@ No. Fixed top bars automatically offset below the WordPress admin bar for logged
 
 == Changelog ==
 
+= 1.0.2 =
+* Changed: the plugin is now called Nexcode Reading Time & Smooth Progress Bar, and the text domain matches the new slug.
+
 = 1.0.1 =
 * Fixed: the site-wide defaults (reading speed, colors, height, mode, placement) now apply to blocks that do not set their own value.
 * Fixed: the default reading-time label and the "always load" asset option now work.
@@ -79,6 +82,9 @@ No. Fixed top bars automatically offset below the WordPress admin bar for logged
 * Initial release: Reading Time, Reading Progress Bar, and Reading Summary blocks; global settings page; vanilla-JS progress engine; accessibility and reduced-motion support; automated tests.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+New plugin name and text domain. Blocks and settings are unchanged.
 
 = 1.0.1 =
 Site-wide default settings now take effect, and several display fixes.

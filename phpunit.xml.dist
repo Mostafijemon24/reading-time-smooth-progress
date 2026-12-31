@@ -8,7 +8,7 @@
 	convertWarningsToExceptions="true"
 	>
 	<testsuites>
-		<testsuite name="Reading Time &amp; Smooth Progress Bar">
+		<testsuite name="Nexcode Reading Time &amp; Smooth Progress Bar">
 			<directory prefix="test-" suffix=".php">./tests/</directory>
 		</testsuite>
 	</testsuites>

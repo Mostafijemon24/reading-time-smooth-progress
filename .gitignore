@@ -25,3 +25,4 @@ Thumbs.db
 # Packaged plugin zip (ignore local build zips, but keep the released one)
 *.zip
 !reading-time-smooth-progress-*.zip
+!nexcode-reading-time-smooth-progress-*.zip

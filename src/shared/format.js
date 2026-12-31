@@ -36,7 +36,7 @@ export function formatReadingTime( minutes, attributes = {} ) {
 					'Estimated reading time: %d minute',
 					'Estimated reading time: %d minutes',
 					minutes,
-					'reading-time-smooth-progress-bar'
+					'nexcode-reading-time-smooth-progress-bar'
 				),
 				minutes
 			);
@@ -48,7 +48,7 @@ export function formatReadingTime( minutes, attributes = {} ) {
 					'%d min',
 					'%d min',
 					minutes,
-					'reading-time-smooth-progress-bar'
+					'nexcode-reading-time-smooth-progress-bar'
 				),
 				minutes
 			);
@@ -65,7 +65,7 @@ export function formatReadingTime( minutes, attributes = {} ) {
 					'%d min read',
 					'%d min read',
 					minutes,
-					'reading-time-smooth-progress-bar'
+					'nexcode-reading-time-smooth-progress-bar'
 				),
 				minutes
 			);

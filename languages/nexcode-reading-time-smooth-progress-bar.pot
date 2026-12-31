@@ -8,35 +8,34 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T08:39:16+00:00\n"
-"Project-Id-Version: Reading Time & Smooth Progress Bar 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/reading-time-smooth-progress-bar\n"
-"X-Domain: reading-time-smooth-progress-bar\n"
+"POT-Creation-Date: 2026-12-31T16:53:16+00:00\n"
+"Project-Id-Version: Nexcode Reading Time & Smooth Progress Bar – Estimated Read Time & Scroll Indicator Blocks 1.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nexcode-reading-time-smooth-progress-bar\n"
+"X-Domain: nexcode-reading-time-smooth-progress-bar\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: reading-time-smooth-progress-bar.php:3
-#: includes/class-settings.php:369
-msgid "Reading Time & Smooth Progress Bar"
+#: nexcode-reading-time-smooth-progress-bar.php:3
+msgid "Nexcode Reading Time & Smooth Progress Bar – Estimated Read Time & Scroll Indicator Blocks"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: reading-time-smooth-progress-bar.php:4
+#: nexcode-reading-time-smooth-progress-bar.php:4
 msgid "https://github.com/Mostafijemon24/reading-time-smooth-progress"
 msgstr ""
 
 #. Description of the plugin
-#: reading-time-smooth-progress-bar.php:5
+#: nexcode-reading-time-smooth-progress-bar.php:5
 msgid "Lightweight, native Gutenberg blocks for estimated reading time and a smooth, accessible reading progress bar. No frontend framework, no jQuery."
 msgstr ""
 
 #. Author of the plugin
-#: reading-time-smooth-progress-bar.php:9
+#: nexcode-reading-time-smooth-progress-bar.php:9
 msgid "Mostafij Emon"
 msgstr ""
 
 #. Author URI of the plugin
-#: reading-time-smooth-progress-bar.php:10
+#: nexcode-reading-time-smooth-progress-bar.php:10
 msgid "https://mostafijemon.com/"
 msgstr ""
 
@@ -116,7 +115,8 @@ msgid "Frontend asset loading"
 msgstr ""
 
 #: includes/class-settings.php:224
-msgid "Reading Time & Progress Bar"
+#: includes/class-settings.php:369
+msgid "Nexcode Reading Time & Smooth Progress Bar"
 msgstr ""
 
 #: includes/class-settings.php:225

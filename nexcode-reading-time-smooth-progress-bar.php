@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       Reading Time & Smooth Progress Bar
+ * Plugin Name:       Nexcode Reading Time & Smooth Progress Bar – Estimated Read Time & Scroll Indicator Blocks
  * Plugin URI:        https://github.com/Mostafijemon24/reading-time-smooth-progress
  * Description:       Lightweight, native Gutenberg blocks for estimated reading time and a smooth, accessible reading progress bar. No frontend framework, no jQuery.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Mostafij Emon
  * Author URI:        https://mostafijemon.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       reading-time-smooth-progress-bar
+ * Text Domain:       nexcode-reading-time-smooth-progress-bar
  * Domain Path:       /languages
  *
  * @package ReadingTimeSmoothProgress
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin version. Also used to bust asset caches.
  */
-define( 'RTSP_VERSION', '1.0.1' );
+define( 'RTSP_VERSION', '1.0.2' );
 
 /**
  * Absolute path to the plugin directory, with trailing slash.

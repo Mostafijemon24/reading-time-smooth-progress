@@ -131,12 +131,12 @@ class Rendered_Blocks {
 		switch ( $format ) {
 			case 'sentence':
 				/* translators: %d: estimated reading time in minutes. */
-				$text = sprintf( _n( 'Estimated reading time: %d minute', 'Estimated reading time: %d minutes', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
+				$text = sprintf( _n( 'Estimated reading time: %d minute', 'Estimated reading time: %d minutes', $minutes, 'nexcode-reading-time-smooth-progress-bar' ), $minutes );
 				break;
 
 			case 'compact':
 				/* translators: %d: estimated reading time in minutes. */
-				$text = sprintf( _n( '%d min', '%d min', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
+				$text = sprintf( _n( '%d min', '%d min', $minutes, 'nexcode-reading-time-smooth-progress-bar' ), $minutes );
 				break;
 
 			case 'short':
@@ -147,7 +147,7 @@ class Rendered_Blocks {
 					$text = number_format_i18n( $minutes ) . ' ' . $label;
 				} else {
 					/* translators: %d: estimated reading time in minutes. */
-					$text = sprintf( _n( '%d min read', '%d min read', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
+					$text = sprintf( _n( '%d min read', '%d min read', $minutes, 'nexcode-reading-time-smooth-progress-bar' ), $minutes );
 				}
 				break;
 		}
@@ -268,7 +268,7 @@ class Rendered_Blocks {
 			esc_attr( $style_string ),
 			esc_attr( $mode ),
 			esc_attr( $placement ),
-			esc_attr__( 'Reading progress', 'reading-time-smooth-progress-bar' )
+			esc_attr__( 'Reading progress', 'nexcode-reading-time-smooth-progress-bar' )
 		);
 
 		$inner = '<span class="rtsp-progress__track"><span class="rtsp-progress__fill"></span></span>';
@@ -277,7 +277,7 @@ class Rendered_Blocks {
 			$inner .= '<span class="rtsp-progress__labels" aria-hidden="true">';
 			if ( $show_reading_time && $minutes > 0 ) {
 				/* translators: %d: estimated reading time in minutes. */
-				$rt     = sprintf( _n( '%d min', '%d min', $minutes, 'reading-time-smooth-progress-bar' ), $minutes );
+				$rt     = sprintf( _n( '%d min', '%d min', $minutes, 'nexcode-reading-time-smooth-progress-bar' ), $minutes );
 				$inner .= '<span class="rtsp-progress__reading-time">' . esc_html( $rt ) . '</span>';
 			}
 			if ( $show_percentage ) {

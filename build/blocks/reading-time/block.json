@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "rtsp/reading-time",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "title": "Reading Time",
   "category": "reading-experience",
   "icon": "clock",
@@ -14,7 +14,7 @@
     "estimate",
     "read"
   ],
-  "textdomain": "reading-time-smooth-progress-bar",
+  "textdomain": "nexcode-reading-time-smooth-progress-bar",
   "supports": {
     "html": false,
     "anchor": true,

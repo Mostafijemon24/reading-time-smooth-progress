@@ -138,7 +138,7 @@ class Asset_Manager {
 	public function register_editor_script_handle( $handle ) {
 		if ( $handle && ! in_array( $handle, $this->editor_script_handles, true ) ) {
 			$this->editor_script_handles[] = $handle;
-			wp_set_script_translations( $handle, 'reading-time-smooth-progress-bar', RTSP_PLUGIN_DIR . 'languages' );
+			wp_set_script_translations( $handle, 'nexcode-reading-time-smooth-progress-bar', RTSP_PLUGIN_DIR . 'languages' );
 		}
 	}
 }

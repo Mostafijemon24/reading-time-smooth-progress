@@ -1,7 +1,7 @@
 # Block Specification
 
 Three dynamic blocks, all in the **Reading Experience** category, text domain
-`reading-time-smooth-progress-bar`.
+`nexcode-reading-time-smooth-progress-bar`.
 
 Attributes marked *site default* have no default in `block.json`: when unset, the
 value comes from **Settings → Reading Time & Progress** (initial value in

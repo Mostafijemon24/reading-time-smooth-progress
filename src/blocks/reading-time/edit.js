@@ -55,13 +55,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Reading time',
-						'reading-time-smooth-progress-bar'
+						'nexcode-reading-time-smooth-progress-bar'
 					) }
 				>
 					<RangeControl
 						label={ __(
 							'Words per minute',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ wordsPerMinute }
 						onChange={ ( value ) =>
@@ -73,27 +73,27 @@ export default function Edit( { attributes, setAttributes } ) {
 						step={ 10 }
 						help={ __(
 							'Average adult reading speed is about 200–250 wpm.',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 					/>
 					<SelectControl
 						label={ __(
 							'Content scope',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ contentScope }
 						options={ [
 							{
 								label: __(
 									'Full post content',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'post',
 							},
 							{
 								label: __(
 									'Excerpt',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'excerpt',
 							},
@@ -103,35 +103,35 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Which content the estimate is based on.',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
 						label={ __(
 							'Display format',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ displayFormat }
 						options={ [
 							{
 								label: __(
 									'5 min read',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'short',
 							},
 							{
 								label: __(
 									'Estimated reading time: 5 minutes',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'sentence',
 							},
 							{
 								label: __(
 									'Compact (5 min)',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'compact',
 							},
@@ -144,7 +144,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Show clock icon',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showIcon }
 						onChange={ ( value ) =>
@@ -154,13 +154,16 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Labels', 'reading-time-smooth-progress-bar' ) }
+					title={ __(
+						'Labels',
+						'nexcode-reading-time-smooth-progress-bar'
+					) }
 					initialOpen={ false }
 				>
 					<TextControl
 						label={ __(
 							'Prefix',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ prefix }
 						onChange={ ( value ) =>
@@ -171,7 +174,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						label={ __(
 							'Suffix',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ suffix }
 						onChange={ ( value ) =>
@@ -182,7 +185,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						label={ __(
 							'Custom text (overrides format)',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ customText }
 						onChange={ ( value ) =>
@@ -192,7 +195,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							/* translators: %d: literal placeholder the author types; keep it as is. */
 							__(
 								'Use %d where the minute count should appear.',
-								'reading-time-smooth-progress-bar'
+								'nexcode-reading-time-smooth-progress-bar'
 							)
 						}
 						__nextHasNoMarginBottom
@@ -212,7 +215,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<Notice status="info" isDismissible={ false }>
 						{ __(
 							'Reading time will appear once this post has readable content.',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 					</Notice>
 				) }

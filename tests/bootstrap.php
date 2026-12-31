@@ -34,7 +34,7 @@ require_once $rtsp_tests_dir . '/includes/functions.php';
  * @return void
  */
 function _rtsp_manually_load_plugin() {
-	require dirname( __DIR__ ) . '/reading-time-smooth-progress-bar.php';
+	require dirname( __DIR__ ) . '/nexcode-reading-time-smooth-progress-bar.php';
 }
 tests_add_filter( 'muplugins_loaded', '_rtsp_manually_load_plugin' );
 
