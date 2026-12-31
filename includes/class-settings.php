@@ -131,20 +131,20 @@ class Settings {
 
 		add_settings_section(
 			'rtsp_defaults',
-			__( 'Default block settings', 'reading-time-smooth-progress-bar' ),
+			__( 'Default block settings', 'nexcode-reading-time-smooth-progress-bar' ),
 			array( $this, 'render_section_intro' ),
 			self::PAGE_SLUG
 		);
 
 		$fields = array(
-			'words_per_minute'   => __( 'Default words per minute', 'reading-time-smooth-progress-bar' ),
-			'reading_time_label' => __( 'Default reading-time label', 'reading-time-smooth-progress-bar' ),
-			'progress_color'     => __( 'Default progress color', 'reading-time-smooth-progress-bar' ),
-			'track_color'        => __( 'Default track color', 'reading-time-smooth-progress-bar' ),
-			'bar_height'         => __( 'Default bar height (px)', 'reading-time-smooth-progress-bar' ),
-			'progress_mode'      => __( 'Default progress mode', 'reading-time-smooth-progress-bar' ),
-			'placement'          => __( 'Default placement', 'reading-time-smooth-progress-bar' ),
-			'asset_loading'      => __( 'Frontend asset loading', 'reading-time-smooth-progress-bar' ),
+			'words_per_minute'   => __( 'Default words per minute', 'nexcode-reading-time-smooth-progress-bar' ),
+			'reading_time_label' => __( 'Default reading-time label', 'nexcode-reading-time-smooth-progress-bar' ),
+			'progress_color'     => __( 'Default progress color', 'nexcode-reading-time-smooth-progress-bar' ),
+			'track_color'        => __( 'Default track color', 'nexcode-reading-time-smooth-progress-bar' ),
+			'bar_height'         => __( 'Default bar height (px)', 'nexcode-reading-time-smooth-progress-bar' ),
+			'progress_mode'      => __( 'Default progress mode', 'nexcode-reading-time-smooth-progress-bar' ),
+			'placement'          => __( 'Default placement', 'nexcode-reading-time-smooth-progress-bar' ),
+			'asset_loading'      => __( 'Frontend asset loading', 'nexcode-reading-time-smooth-progress-bar' ),
 		);
 
 		foreach ( $fields as $key => $label ) {
@@ -221,8 +221,8 @@ class Settings {
 	 */
 	public function register_page() {
 		add_options_page(
-			__( 'Reading Time & Progress Bar', 'reading-time-smooth-progress-bar' ),
-			__( 'Reading Time & Progress', 'reading-time-smooth-progress-bar' ),
+			__( 'Nexcode Reading Time & Smooth Progress Bar', 'nexcode-reading-time-smooth-progress-bar' ),
+			__( 'Reading Time & Progress', 'nexcode-reading-time-smooth-progress-bar' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_page' )
@@ -235,7 +235,7 @@ class Settings {
 	 * @return void
 	 */
 	public function render_section_intro() {
-		echo '<p>' . esc_html__( 'These site-wide defaults apply to every block that does not set its own value in the editor. Bar height, progress mode and placement apply to the Reading Progress Bar block; the Reading Summary block has its own.', 'reading-time-smooth-progress-bar' ) . '</p>';
+		echo '<p>' . esc_html__( 'These site-wide defaults apply to every block that does not set its own value in the editor. Bar height, progress mode and placement apply to the Reading Progress Bar block; the Reading Summary block has its own.', 'nexcode-reading-time-smooth-progress-bar' ) . '</p>';
 	}
 
 	/**
@@ -268,7 +268,7 @@ class Settings {
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
-					esc_html__( 'pixels', 'reading-time-smooth-progress-bar' )
+					esc_html__( 'pixels', 'nexcode-reading-time-smooth-progress-bar' )
 				);
 				break;
 
@@ -289,8 +289,8 @@ class Settings {
 					esc_attr( $id ),
 					esc_attr( $name ),
 					esc_attr( (string) $value ),
-					esc_attr__( 'e.g. min read', 'reading-time-smooth-progress-bar' ),
-					esc_html__( 'Text shown after the number of minutes in the short format. Leave empty to use the translated default.', 'reading-time-smooth-progress-bar' )
+					esc_attr__( 'e.g. min read', 'nexcode-reading-time-smooth-progress-bar' ),
+					esc_html__( 'Text shown after the number of minutes in the short format. Leave empty to use the translated default.', 'nexcode-reading-time-smooth-progress-bar' )
 				);
 				break;
 
@@ -300,8 +300,8 @@ class Settings {
 					$name,
 					(string) $value,
 					array(
-						'page'    => __( 'Whole page scroll', 'reading-time-smooth-progress-bar' ),
-						'article' => __( 'Article content only', 'reading-time-smooth-progress-bar' ),
+						'page'    => __( 'Whole page scroll', 'nexcode-reading-time-smooth-progress-bar' ),
+						'article' => __( 'Article content only', 'nexcode-reading-time-smooth-progress-bar' ),
 					)
 				);
 				break;
@@ -312,9 +312,9 @@ class Settings {
 					$name,
 					(string) $value,
 					array(
-						'inline' => __( 'Inline (in content)', 'reading-time-smooth-progress-bar' ),
-						'top'    => __( 'Fixed top of viewport', 'reading-time-smooth-progress-bar' ),
-						'bottom' => __( 'Fixed bottom of viewport', 'reading-time-smooth-progress-bar' ),
+						'inline' => __( 'Inline (in content)', 'nexcode-reading-time-smooth-progress-bar' ),
+						'top'    => __( 'Fixed top of viewport', 'nexcode-reading-time-smooth-progress-bar' ),
+						'bottom' => __( 'Fixed bottom of viewport', 'nexcode-reading-time-smooth-progress-bar' ),
 					)
 				);
 				break;
@@ -325,8 +325,8 @@ class Settings {
 					$name,
 					(string) $value,
 					array(
-						'auto'   => __( 'Only on pages that use a block (recommended)', 'reading-time-smooth-progress-bar' ),
-						'always' => __( 'Always load on singular posts/pages', 'reading-time-smooth-progress-bar' ),
+						'auto'   => __( 'Only on pages that use a block (recommended)', 'nexcode-reading-time-smooth-progress-bar' ),
+						'always' => __( 'Always load on singular posts/pages', 'nexcode-reading-time-smooth-progress-bar' ),
 					)
 				);
 				break;
@@ -366,7 +366,7 @@ class Settings {
 		}
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__( 'Reading Time & Smooth Progress Bar', 'reading-time-smooth-progress-bar' ); ?></h1>
+			<h1><?php echo esc_html__( 'Nexcode Reading Time & Smooth Progress Bar', 'nexcode-reading-time-smooth-progress-bar' ); ?></h1>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::PAGE_SLUG );

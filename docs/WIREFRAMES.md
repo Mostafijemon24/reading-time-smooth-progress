@@ -49,7 +49,7 @@ Article body …………………………………………………
 ## Global settings page
 
 ```
-Reading Time & Smooth Progress Bar
+Nexcode Reading Time & Smooth Progress Bar
   Default words per minute   [200]
   Default reading-time label [        ]
   Default progress color     [#3858e9]

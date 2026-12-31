@@ -7,7 +7,7 @@ rendering, calculation) and a **JavaScript editor/frontend layer** (Gutenberg
 block UIs + a standalone vanilla-JS progress engine).
 
 ```
-reading-time-smooth-progress-bar.php   Bootstrap, constants, autoloader, activation
+nexcode-reading-time-smooth-progress-bar.php   Bootstrap, constants, autoloader, activation
 includes/
   class-plugin.php                 Singleton orchestrator; wires components
   class-settings.php               Global defaults + Settings API page

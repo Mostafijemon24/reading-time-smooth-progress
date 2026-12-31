@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Reading Time &amp; Smooth Progress Bar">
+<ruleset name="Nexcode Reading Time &amp; Smooth Progress Bar">
 	<description>WordPress Coding Standards for the plugin.</description>
 
 	<file>.</file>
@@ -26,7 +26,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="reading-time-smooth-progress-bar"/>
+				<element value="nexcode-reading-time-smooth-progress-bar"/>
 			</property>
 		</properties>
 	</rule>

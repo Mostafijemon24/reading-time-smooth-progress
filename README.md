@@ -1,8 +1,8 @@
 <p align="center">
-  <img src=".github/assets/banner.jpg" alt="Reading Time &amp; Smooth Progress Bar — Native Gutenberg blocks for estimated reading time and a smooth reading progress bar." width="100%">
+  <img src=".github/assets/banner.jpg" alt="Nexcode Reading Time &amp; Smooth Progress Bar — Native Gutenberg blocks for estimated reading time and a smooth reading progress bar." width="100%">
 </p>
 
-<h1 align="center">Reading Time &amp; Smooth Progress Bar</h1>
+<h1 align="center">Nexcode Reading Time &amp; Smooth Progress Bar</h1>
 
 <p align="center">
   <b>Native Gutenberg blocks for estimated reading time and a smooth reading progress bar.</b>
@@ -10,9 +10,9 @@
 
 <p align="center">
   <a href="https://github.com/Mostafijemon24/reading-time-smooth-progress/actions/workflows/tests.yml"><img src="https://github.com/Mostafijemon24/reading-time-smooth-progress/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <img src="https://img.shields.io/badge/version-1.0.1-0B63F6" alt="Version 1.0.1">
+  <img src="https://img.shields.io/badge/version-1.0.2-0B63F6" alt="Version 1.0.2">
   <img src="https://img.shields.io/badge/WordPress-6.4%2B-21759B?logo=wordpress&logoColor=white" alt="Requires WordPress 6.4 or newer">
-  <img src="https://img.shields.io/badge/tested%20up%20to-6.6-21759B" alt="Tested up to 6.6">
+  <img src="https://img.shields.io/badge/tested%20up%20to-7.2-21759B" alt="Tested up to 7.2">
   <img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white" alt="Requires PHP 7.4 or newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-green" alt="GPL-2.0-or-later"></a>
 </p>

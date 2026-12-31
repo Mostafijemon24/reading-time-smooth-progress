@@ -49,34 +49,34 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Behavior',
-						'reading-time-smooth-progress-bar'
+						'nexcode-reading-time-smooth-progress-bar'
 					) }
 				>
 					<SelectControl
 						label={ __(
 							'Progress mode',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ progressMode || '' }
 						options={ [
 							{
 								label: __(
 									'Site default',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: '',
 							},
 							{
 								label: __(
 									'Whole page scroll',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'page',
 							},
 							{
 								label: __(
 									'Article content only',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'article',
 							},
@@ -88,42 +88,42 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Article mode tracks the nearest content container.',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
 						label={ __(
 							'Placement',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ attributes.placement || '' }
 						options={ [
 							{
 								label: __(
 									'Site default',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: '',
 							},
 							{
 								label: __(
 									'Inline (in content)',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'inline',
 							},
 							{
 								label: __(
 									'Fixed top of viewport',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'top',
 							},
 							{
 								label: __(
 									'Fixed bottom of viewport',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								),
 								value: 'bottom',
 							},
@@ -136,7 +136,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Animate fill',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						checked={ !! animate }
 						onChange={ ( value ) =>
@@ -144,7 +144,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Disabled automatically when the visitor prefers reduced motion.',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						__nextHasNoMarginBottom
 					/>
@@ -153,13 +153,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				<PanelBody
 					title={ __(
 						'Dimensions',
-						'reading-time-smooth-progress-bar'
+						'nexcode-reading-time-smooth-progress-bar'
 					) }
 				>
 					<RangeControl
 						label={ __(
 							'Bar height (px)',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ height }
 						onChange={ ( value ) =>
@@ -172,7 +172,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<RangeControl
 						label={ __(
 							'Corner radius (px)',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						value={ borderRadius }
 						onChange={ ( value ) =>
@@ -184,12 +184,15 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Colors', 'reading-time-smooth-progress-bar' ) }
+					title={ __(
+						'Colors',
+						'nexcode-reading-time-smooth-progress-bar'
+					) }
 				>
 					<p className="rtsp-control-label">
 						{ __(
 							'Progress color',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 					</p>
 					<ColorPalette
@@ -203,7 +206,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<p className="rtsp-control-label">
 						{ __(
 							'Track color',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 					</p>
 					<ColorPalette
@@ -215,7 +218,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Use gradient fill',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						checked={ !! gradient }
 						onChange={ ( value ) =>
@@ -228,7 +231,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							<p className="rtsp-control-label">
 								{ __(
 									'Gradient end color',
-									'reading-time-smooth-progress-bar'
+									'nexcode-reading-time-smooth-progress-bar'
 								) }
 							</p>
 							<ColorPalette
@@ -244,13 +247,16 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __( 'Labels', 'reading-time-smooth-progress-bar' ) }
+					title={ __(
+						'Labels',
+						'nexcode-reading-time-smooth-progress-bar'
+					) }
 					initialOpen={ false }
 				>
 					<ToggleControl
 						label={ __(
 							'Show percentage',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showPercentage }
 						onChange={ ( value ) =>
@@ -261,7 +267,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					<ToggleControl
 						label={ __(
 							'Show reading time',
-							'reading-time-smooth-progress-bar'
+							'nexcode-reading-time-smooth-progress-bar'
 						) }
 						checked={ !! showReadingTime }
 						onChange={ ( value ) =>
@@ -296,11 +302,11 @@ export default function Edit( { attributes, setAttributes } ) {
 							{ placement === 'top'
 								? __(
 										'Fixed · top of screen',
-										'reading-time-smooth-progress-bar'
+										'nexcode-reading-time-smooth-progress-bar'
 								  )
 								: __(
 										'Fixed · bottom of screen',
-										'reading-time-smooth-progress-bar'
+										'nexcode-reading-time-smooth-progress-bar'
 								  ) }
 						</span>
 					) }
@@ -310,7 +316,7 @@ export default function Edit( { attributes, setAttributes } ) {
 								<span>
 									{ __(
 										'5 min',
-										'reading-time-smooth-progress-bar'
+										'nexcode-reading-time-smooth-progress-bar'
 									) }
 								</span>
 							) }
